@@ -1,0 +1,122 @@
+/* @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap'); */
+@import "tailwindcss";
+
+*{
+box-sizing:border-box;
+font-family:'Inter',Arial, Helvetica, sans-serif;
+font-weight: 400;
+}
+
+*::-webkit-scrollbar{
+  width: 4px;
+}
+html,body{
+width:100%;
+min-height:100vh;
+background-color:#222;
+background-image: linear-gradient(to bottom right,rgba(57, 2, 57, 0.31),black,rgba(2, 2, 100, 0.367));
+}
+
+.app-container{
+  height: 100%;
+  width: 100%;
+  position: relative;
+
+}
+/* --------NAVBAR--------------- */
+.navbar{
+  /* background-color: red; */
+  width: 100%;
+  display: flex;
+  padding: 20px ;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid white;
+
+}
+.navbar h1{
+  font-family: 'caveat','sans serif';
+}
+.navbar-search-watchlist-container{
+  display: flex;
+  column-gap: 10px;
+  align-items: center;
+}
+
+.searchfield{
+  display: flex;
+  align-items: center;
+  column-gap:5px;
+}
+
+.searchfield input{
+
+  padding:5px 20px;
+  outline:none;
+  border:1px solid white;
+  border-radius: 3px;
+  width:300px;
+  font-size: 15px;
+}
+.searchfield button{
+
+  padding: 5px;
+  border-radius: 50%;
+  /* border:1px solid rgba(255, 255, 255, 0.067); */
+  border:none;
+  outline: none;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+  
+}
+
+.searchfield button:active{
+  scale:95%;
+}
+
+.watchlist{
+  padding:2px 6px;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+}
+.watchlist h4{
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 100;
+}
+.watchlist:active{
+  scale: 97%;
+  background-color: #000000;
+}
+
+/* ---------CONTAINER--------------- */
+
+
+.movie-title{
+  font-weight:700;
+}
+
+.title{
+  font-weight: 700;
+  color: yellow;
+
+  margin-bottom: 5px;
+}
+
+.bold-text{
+  font-weight: 800 !important;
+}
+
+
+
+
+
+
+
