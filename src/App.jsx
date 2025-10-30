@@ -14,12 +14,13 @@ const App = () => {
   })
 
   if(isOnline){
-  const [movieData]=useContext(MovieContext)
+  const [movieData,setMovieData]=useContext(MovieContext)
   const [moviePage, setMoviePage] = useState(false);
+   const [resultFlag, setResultFlag] = useState(false)
   return (
     <div className='parent-container h-screen w-full'>
-      <NavBar setMoviePage={setMoviePage}/>
-      <ContentContainer moviePage={moviePage} setMoviePage={setMoviePage}/>
+      <NavBar movieData={movieData} setMovieData={setMovieData} setMoviePage={setMoviePage} setResultFlag={setResultFlag}/>
+      <ContentContainer resultFlag={resultFlag} moviePage={moviePage} setMoviePage={setMoviePage}/>
     </div>
   )
   }

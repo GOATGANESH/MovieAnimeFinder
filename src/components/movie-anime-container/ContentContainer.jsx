@@ -5,13 +5,14 @@ import { MovieContext } from "../context/MovieContextProvider";
 import MovieDetail from "../movie-details/MovieDetail";
 import { WatchListContext } from "../context/WatchListContextProvider";
 import WatchList from "../navbar/WatchList";
-const ContentContainer = ({ moviePage, setMoviePage }) => {
+const ContentContainer = ({ moviePage, setMoviePage,resultFlag }) => {
   if (!JSON.parse(localStorage.getItem("watchlist"))) {
-    window.location.reload()
+    window.location.reload();
     localStorage.setItem("watchlist", "[]");
   }
   const [movieData, setMovieData, counter] = useContext(MovieContext);
   const [movie, setMovie] = useState(null);
+   
   const [watchlistData, setWatchlistData, showWatchlist, setShowWatchlist] =
     useContext(WatchListContext);
   let pages = [];
@@ -22,7 +23,7 @@ const ContentContainer = ({ moviePage, setMoviePage }) => {
 
   return (
     <div className="content-container p-3 w-full">
-      <div className="wrapper h-[92%] overflow-auto border-2 border-white p-1 lg:p-4 gap-x-3 lg:gap-x-1 gap-y-8 flex flex-wrap justify-center items-center">
+      <div className="wrapper h-[92%] overflow-auto border-2 border-white p-1 lg:p-4 gap-x-3 lg:gap-x-2 gap-y-8 flex flex-wrap justify-center items-center">
         {movieData ? (
           moviePage ? (
             <MovieDetail setMoviePage={setMoviePage} data={movie} />
@@ -54,8 +55,9 @@ const ContentContainer = ({ moviePage, setMoviePage }) => {
             })
           )
         ) : (
-          <></>
-        )}
+          resultFlag==false? <div className="text-white text-2xl">No Result Found</div>:
+          <div className="text-3xl text-white">Loading....</div>
+        ) }
       </div>
       <div
         style={{ display: showWatchlist ? "none" : "flex" }}

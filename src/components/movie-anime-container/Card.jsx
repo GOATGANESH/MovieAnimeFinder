@@ -38,7 +38,7 @@ const Card = ({ data,idx, setMovie, setMoviePage }) => {
         <img
           src={data.Poster ? data.Poster : "No Poster Available"}
           alt={data.Title}
-          className="h-full w-full object-cover rounded-md object-top"
+          className="h-full w-full object-cover rounded-md object-top text-white"
         />
       </div>
       <div className="info h-1/5  w-full flex  flex-col text-white items-center justify-start">
