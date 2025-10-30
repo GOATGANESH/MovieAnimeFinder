@@ -22,7 +22,7 @@ const ContentContainer = ({ moviePage, setMoviePage }) => {
 
   return (
     <div className="content-container p-3 w-full">
-      <div className="wrapper h-[92%] overflow-auto border-2 border-white p-1 lg:p-4 gap-x-1 gap-y-8 flex flex-wrap justify-center items-center">
+      <div className="wrapper h-[92%] overflow-auto border-2 border-white p-1 lg:p-4 gap-x-3 lg:gap-x-1 gap-y-8 flex flex-wrap justify-center items-center">
         {movieData ? (
           moviePage ? (
             <MovieDetail setMoviePage={setMoviePage} data={movie} />

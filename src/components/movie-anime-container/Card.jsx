@@ -45,7 +45,7 @@ const Card = ({ data,idx, setMovie, setMoviePage }) => {
         <h2 className="font-bold text-xs lg:text-[13px] text-yellow-200 cursor-pointer text-center">
           {data.Title}
         </h2>
-        <h3 className="text-[2px] w-full font-semibold text-yellow-400 text-center cursor-pointer">
+        <h3 className="text-[12px] w-full font-semibold text-yellow-400 text-center cursor-pointer">
           See Details....
         </h3>
       </div>
