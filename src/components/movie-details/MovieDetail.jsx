@@ -1,101 +1,131 @@
-import { Split } from "lucide-react";
-import React, { useEffect } from "react";
-import { useState } from "react";
-const MovieDetail = ({ movieId, setSearchMovie }) => {
-  const [movieDetails, setMovieDetails] = useState(null);
+import React, { useContext, useEffect, useState } from "react";
+import { WatchListContext } from "../context/WatchListContextProvider";
 
-  function getMovieDetails(id) {
-    if (id) {
-      fetch(`https://www.omdbapi.com/?i=${id}&apikey=8cd6d837`)
-        .then((res) => res.json())
-        .then((data) => {
-          setMovieDetails(data);
-        });
-   
-    }
-  }
+const MovieDetail = ({ data, setMoviePage }) => {
+  const [movieInfo, setMovieInfo] = useState(null);
+  const [watchlistData, setWatchlistData] = useContext(WatchListContext);
+  const [saveToWatchlistFlag, setSaveToWatchlistFlag] = useState(false);
+  const [inBucketFlag, setInBucketFlag] = useState(
+    JSON.parse(localStorage.getItem("watchlist")).find((obj) => obj.imdbID == data.imdbID));
 
   useEffect(() => {
-    getMovieDetails(movieId);
-  }, [movieId]);
+    fetch(`https://www.omdbapi.com/?i=${data.imdbID}&apikey=8cd6d837`)
+      .then((res) => res.json())
+      .then((data) => {
+        setMovieInfo(data);
+      });
+  }, [data]);
 
+ 
+  useEffect(() => {
+    if (saveToWatchlistFlag) {
+      document.querySelector(".add").style.display = "initial";
+    } else {
+      document.querySelector(".add").style.display = "none";
+    }
+  }, [saveToWatchlistFlag]);
+
+  const watchlistHandler = () => {
+   
+    if (!inBucketFlag) {
+     setInBucketFlag(prev=>true)
+      setSaveToWatchlistFlag(true);
+      setTimeout(() => {
+        setSaveToWatchlistFlag(false);
+      }, 700);
+
+      setWatchlistData((prev) => [...prev, data]);
+      document.querySelector(".watchlist h3").innerHTML =
+        "Remove from watchlist";
+    }
+  };
+  
   return (
-    <div className="w-full lg:w-5/6 flex flex-col lg:flex-row  lg:p-9 ">
-      <div className="movie-poster flex justify-center p-2 lg:border-e-2 border-white lg:w-2/4">
+    <div className="text-white h-full w-full border-2 flex flex-col md:flex-row lg:flex-row items-center border-yellow-400 p-3 overflow-auto">
+      <div className="image lg:p-8 flex lg:border-e-2 border-white justify-center overflow-hidden   mb-1 w-full cursor-pointer">
         <img
-          id="movie-image"
-          src={movieDetails?.Poster}
-          alt={movieDetails?.Title}
-          className="w-52 lg:w-44"
-            onError={(e) => {
-    e.target.onerror = null; 
-    e.target.src = "https://media.istockphoto.com/id/1396814518/vector/image-coming-soon-no-photo-no-thumbnail-image-available-vector-illustration.jpg?s=612x612&w=0&k=20&c=hnh2OZgQGhf0b46-J2z7aHbIWwq8HNlSDaNp2wn_iko=";}}
+          src={data.Poster ? data.Poster : "No Poster Available"}
+          alt={data.Title}
+          className="lg:h-full object-contain rounded-md object-top "
         />
       </div>
-      <div className="movie-info lg:px-8 lg:text-lg text-sm ">
-        {
-            movieDetails?(
-                <div>
-                    <h1 className="text-white text-xl bold-text ">
-          Title :{" "}
-          <span className="text-yellow-200 bold-text">
-            {movieDetails?.Title}
-          </span>
+      <div className="info h-full lg:px-8 py-2 w-full flex gap-2 flex-col text-white">
+        <h1 className="text-2xl lg:text-4xl font-bold text-yellow-200 text-center mb-4">
+          {" "}
+          {movieInfo?.Title}
         </h1>
-        <h3 className="text-white bold-text">
-          Released :{" "}
-          <span className="text-yellow-200 bold-text">
-            {movieDetails?.Released}
-          </span>
-        </h3>
-        <h3 className="text-white bold-text">
-          Genre :{" "}
-          <span className="text-yellow-200 bold-text">
-            {movieDetails?.Genre}
-          </span>
-        </h3>
-        <h3 className="text-white bold-text">
-          Director :{" "}
-          <span className="text-yellow-200 bold-text">
-            {movieDetails?.Director}
-          </span>
-        </h3>
-        <h3 className="text-white bold-text">
-          Rated :{" "}
-          <span className="text-yellow-200 bold-text">
-            {movieDetails?.Rated}
-          </span>
-        </h3>
-        <h3 className="text-white bold-text">
-          RunTime :{" "}
-          <span className="text-yellow-200 bold-text">
-            {movieDetails?.Runtime}
-          </span>
-        </h3>
-        <h3 className="text-white bold-text">
-          Plot :{" "}
-          <span className="text-yellow-200 bold-text">
-            {movieDetails?.Plot}
-          </span>
-        </h3>
-        <h3 className="text-white bold-text">
-          IMDB Rating :{" "}
-          <span className="text-yellow-200 bold-text">
-            {movieDetails?.imdbRating}
-          </span>
-        </h3>
-        <div className="flex justify-around lg:justify-normal lg:gap-4  mt-4">
-          <button className="py-1 px-3 hover:bg-[#636363] hover:text-white cursor-pointer rounded-sm bg-white text-sm text-black">
-            Download Movie
-          </button>
-          <button onClick={()=>{setSearchMovie(null)}} className=" px-3 hover:bg-[#636363] hover:text-white cursor-pointer rounded-sm bg-white text-sm  text-black">
+        {movieInfo ? (
+          <ul className="list-none flex flex-col gap-y-2">
+            <li className="text-sm lg:text-xl font-semibold  text-yellow-300">
+              Released :{" "}
+              <span className="text-white">{movieInfo.Released}</span>
+            </li>
+            <li className="text-[14px] lg:text-xl font-semibold text-yellow-300">
+              Genre : <span className="text-white">{movieInfo.Genre}</span>
+            </li>
+            <li className="text-sm lg:text-xl font-semibold text-yellow-300">
+              Rated : <span className="text-white">{movieInfo.Rated}</span>
+            </li>
+            <li className="text-sm lg:text-xl font-semibold text-yellow-300">
+              Language :{" "}
+              <span className="text-white">{movieInfo.Language}</span>
+            </li>
+            <li className="text-sm lg:text-xl font-semibold text-yellow-300">
+              Director :{" "}
+              <span className="text-white">{movieInfo.Director}</span>
+            </li>
+            <li className="text-sm lg:text-xl font-semibold text-yellow-300">
+              Production :{" "}
+              <span className="text-white">{movieInfo.Production}</span>
+            </li>
+            <li className="text-sm lg:text-xl font-semibold text-yellow-300">
+              RunTime : <span className="text-white">{movieInfo.Runtime}</span>
+            </li>
+            <li className="text-sm lg:text-xl font-semibold text-yellow-300">
+              Plot :{" "}
+              <span className="text-white text-sm lg:text-lg">
+                {movieInfo.Plot}
+              </span>
+            </li>
+            <li className="text-sm lg:text-xl font-semibold text-yellow-300">
+              Box Office Collection :{" "}
+              <span className="text-white">{movieInfo.BoxOffice}</span>
+            </li>
+            <li className="text-sm lg:text-xl font-semibold text-yellow-300">
+              IMDB Rating :{" "}
+              <span className="text-white">{movieInfo.imdbRating}</span>
+            </li>
+          </ul>
+        ) : (
+          <div className="text-white font-bold text-xl lg:text-3xl text-center">
+            Loading.....
+          </div>
+        )}
+        <div className="controls mt-3 pb-3 flex flex-wrap justify-center lg:justify-normal gap-3">
+          <div className="flex flex-col items-center relative">
+            <p className="add text-[3px] absolute bottom-6 lg:bottom-8  text-green-300">
+              Added!
+            </p>
+            <button
+              onClick={watchlistHandler}
+              className="watchlist text-sm lg:text-lg py-1 px-2 bg-blue-700 text-white rounded-md cursor-pointer active:scale-95"
+            >
+              <h3>
+                {inBucketFlag
+                  ? "Added"
+                  : "Add to watchlist"}
+              </h3>
+            </button>
+          </div>
+          <button
+            onClick={() => {
+              setMoviePage(false);
+            }}
+            className=" text-sm lg:text-lg py-1 px-2 bg-blue-700 text-white rounded-md cursor-pointer active:scale-95"
+          >
             Go Back
           </button>
         </div>
-                </div>
-            ):<span className="text-white">Loading....</span>
-        }
-        
       </div>
     </div>
   );

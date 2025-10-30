@@ -1,123 +1,74 @@
-import React, { useContext, useEffect, useState } from "react";
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
-import Slider from "react-slick";
-import MovieContextProvider, {
-  MovieContext,
-} from "../context/MovieContextProvider";
-import Card from "./Card";
-import SearchField from "../navbar/SearchField";
+import React, { useContext, useState } from "react";
+import Button from "../others/Button";
+import Card from "../movie-anime-container/Card";
+import { MovieContext } from "../context/MovieContextProvider";
 import MovieDetail from "../movie-details/MovieDetail";
-const ContentContainer = (props) => {
-  const data = useContext(MovieContext);
-  const [searchMovie, setSearchMovie] = useState(null);
-  const [movieData, setMovieData] = useState([]);
-  const [animeData, setAnimeData] = useState([]);
-
-  useEffect(() => {
-    if (data != undefined) {
-      setMovieData(data[0]);
-      setAnimeData(data[2]);
-    }
-  }, [data]);
-
-  // useEffect(() => {
-  //   console.log(movieData);
-  // }, [movieData]);
-
-  var settings = {
-    dots: false,
-    infinite: true,
-    speed: 500,
-    slidesToShow: 5,
-    slidesToScroll: 1,
-    initialSlide: 0,
-    responsive: [
-      {
-        breakpoint: 1024,
-        settings: {
-          slidesToShow: 2,
-          slidesToScroll: 2,
-          infinite: true,
-        },
-      },
-      {
-        breakpoint: 600,
-        settings: {
-          slidesToShow: 2,
-          slidesToScroll: 2,
-          initialSlide: 2,
-        },
-      },
-
-      {
-        breakpoint: 480,
-        settings: {
-          slidesToShow: 1,
-          slidesToScroll: 1,
-        },
-      },
-    ],
-  };
-  if (props.flag == "movie") {
-    return (
-      <div className=" w-full py-2 h-full">
-        <div className="w-3/4 lg:w-5/6 m-auto">
-          <div className="mt-7 border-b-2 border-white py-3">
-            <div className="flex lg:flex-row flex-col justify-between mb-3">
-              <div className="flex gap-3">
-                <h1 className="title text-xl lg:text-4xl">Browse Movies </h1>
-              </div>
-              <SearchField
-                setMovieData={setMovieData}
-                setSearchMovie={setSearchMovie}
-                flag={"movie"}
-              />
-            </div>
-            {searchMovie == null ? (
-              <Slider {...settings}>
-                {movieData != undefined
-                  ? movieData.map((m, i) => {
-                      return (
-                        <Card
-                          key={i}
-                          flag={props.flag}
-                          data={m}
-                          setSearchMovie={setSearchMovie}
-                        />
-                      );
-                    })
-                  : <div className="text-white text-md w-full">404 | Movie Not Found!</div>}
-              </Slider>
-            ) : (
-              <MovieDetail
-                setSearchMovie={setSearchMovie}
-                movieId={searchMovie}
-              />
-            )}
-          </div>
-        </div>
-      </div>
-    );
-  } else {
-    return (
-      <div className=" w-full h-full">
-        <div className="w-3/4 lg:w-5/6 m-auto">
-          <div className="mt-7">
-            <div className="flex lg:flex-row flex-col justify-between mb-3">
-              <h1 className="title text-xl lg:text-4xl">Browse Animes </h1>
-              <SearchField flag={"anime"} />
-            </div>
-            <Slider {...settings}>
-              {animeData.map((a, i) => {
-                return <Card key={i} flag={props.flag} data={a} />;
-              })}
-            </Slider>
-          </div>
-        </div>
-      </div>
-    );
+import { WatchListContext } from "../context/WatchListContextProvider";
+import WatchList from "../navbar/WatchList";
+const ContentContainer = ({ moviePage, setMoviePage }) => {
+  if (!JSON.parse(localStorage.getItem("watchlist"))) {
+    window.location.reload()
+    localStorage.setItem("watchlist", "[]");
   }
+  const [movieData, setMovieData, counter] = useContext(MovieContext);
+  const [movie, setMovie] = useState(null);
+  const [watchlistData, setWatchlistData, showWatchlist, setShowWatchlist] =
+    useContext(WatchListContext);
+  let pages = [];
+  let size = 14;
+  for (let i = 0; i < movieData?.length; i += size) {
+    pages.push(movieData.slice(i, i + size));
+  }
+
+  return (
+    <div className="content-container p-3 w-full">
+      <div className="wrapper h-[92%] overflow-auto border-2 border-white p-1 lg:p-4 gap-x-1 gap-y-8 flex flex-wrap justify-center items-center">
+        {movieData ? (
+          moviePage ? (
+            <MovieDetail setMoviePage={setMoviePage} data={movie} />
+          ) : showWatchlist && watchlistData ? (
+            watchlistData.length > 0 ? (
+              <WatchList
+                watchlistData={watchlistData}
+                setMovie={setMovie}
+                setMoviePage={setMoviePage}
+              />
+            ) : (
+              <div className="text-white text-center text-xl lg:text-3xl">
+                (⊙_⊙)？
+                <br />
+                Add Some Movies!
+                <br />
+              </div>
+            )
+          ) : (
+            pages[counter].map((movie, i) => {
+              return (
+                <Card
+                  key={"movie" + i}
+                  data={movie}
+                  setMovie={setMovie}
+                  setMoviePage={setMoviePage}
+                />
+              );
+            })
+          )
+        ) : (
+          <></>
+        )}
+      </div>
+      <div
+        style={{ display: showWatchlist ? "none" : "flex" }}
+        className="controls flex gap-3 justify-center items-center mt-3"
+      >
+        <Button setMoviePage={setMoviePage} key={"b1"} val={"Previous"} />
+        <div className="text-white">
+          <h4>Page {counter + 1}</h4>
+        </div>
+        <Button setMoviePage={setMoviePage} key={"b2"} val={"Next"} />
+      </div>
+    </div>
+  );
 };
 
 export default ContentContainer;

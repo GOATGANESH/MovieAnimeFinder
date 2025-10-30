@@ -1,122 +1,72 @@
-/* @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap'); */
 @import "tailwindcss";
-
 *{
-box-sizing:border-box;
-font-family:'Inter',Arial, Helvetica, sans-serif;
-font-weight: 400;
+font-family:'Poppins';
 }
 
-*::-webkit-scrollbar{
-  width: 4px;
-}
 html,body{
-width:100%;
-min-height:100vh;
-background-color:#222;
-background-image: linear-gradient(to bottom right,rgba(57, 2, 57, 0.31),black,rgba(2, 2, 100, 0.367));
+min-height: 100vh;
+    box-sizing: border-box;
+    background-image:linear-gradient(to bottom right,#450133,#010133);
+    background-repeat: no-repeat;
+    background-size: cover;
 }
+.content-container{
+    min-height: calc(100vh - 70px);
+    height: calc(100vh - 70px);
 
-.app-container{
-  height: 100%;
-  width: 100%;
-  position: relative;
-
-}
-/* --------NAVBAR--------------- */
-.navbar{
-  /* background-color: red; */
-  width: 100%;
-  display: flex;
-  padding: 20px ;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid white;
+    background-image: url('https://dnm.nflximg.net/api/v6/BvVbc2Wxr2w6QuoANoSpJKEIWjQ/AAAAQdHbjrX0uL1mH7uUW7VZ-p5GJOSNNRko_9A_12Mlv5wVYQIDy4nuupxLHxkDj9V0e1OLBs_s8ZlxFkyhPlK5XkrlTK0c7yP42LLinQdYhz8lqfgUcOH68JAbEcY45jG02gCI1NyKVf1lqxsQFmcNN5szbv8.jpg?r=aee');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-color: #222;
 
 }
-.navbar h1{
-  font-family: 'caveat','sans serif';
+.card{
+    transition: all 0.2s ease-in-out;
 }
-.navbar-search-watchlist-container{
-  display: flex;
-  column-gap: 10px;
-  align-items: center;
+.fade{
+  animation: fade 0.3s ease-in-out;
 }
-
-.searchfield{
-  display: flex;
-  align-items: center;
-  column-gap:5px;
+.card:hover{
+    transform: scale(1.05);
+    background-color: #1b19198f;
 }
-
-.searchfield input{
-
-  padding:5px 20px;
-  outline:none;
-  border:1px solid white;
-  border-radius: 3px;
-  width:300px;
-  font-size: 15px;
+.image{
+  min-height: 50%;
 }
-.searchfield button{
-
-  padding: 5px;
-  border-radius: 50%;
-  /* border:1px solid rgba(255, 255, 255, 0.067); */
-  border:none;
-  outline: none;
-  width: 40px;
-  height: 40px;
-  display: grid;
-  place-content: center;
-  cursor: pointer;
-  
+.add{
+  transition: all 0.2s;
+}
+.info h2{
+  line-break:anywhere;
+  overflow: hidden;
+}
+@media screen and (max-width:672px) {
+  .image{
+    min-height: 50%;
+  }
+}
+*::-webkit-scrollbar {
+  width: 10px; 
 }
 
-.searchfield button:active{
-  scale:95%;
+*::-webkit-scrollbar-track {
+  background-color: #a00505; /* Customize track background */
 }
 
-.watchlist{
-  padding:2px 6px;
-  border-radius: 3px;
-  display: flex;
-  align-items: center;
-}
-.watchlist h4{
-  display: flex;
-  align-items: center;
-  cursor: pointer;
-  font-weight: 100;
-}
-.watchlist:active{
-  scale: 97%;
-  background-color: #000000;
+*::-webkit-scrollbar-thumb {
+  background-color: #072ca6; /* Customize thumb color */
+  border-radius: 5px; /* Add rounded corners to the thumb */
 }
 
-/* ---------CONTAINER--------------- */
-
-
-.movie-title{
-  font-weight:700;
+*::-webkit-scrollbar-thumb:hover {
+  background-color: #555; /* Change thumb color on hover */
 }
 
-.title{
-  font-weight: 700;
-  color: yellow;
-
-  margin-bottom: 5px;
+@keyframes fade {
+  from{
+    opacity: 0.4;
+  }
+  to{
+    opacity: 1;
+  }
 }
-
-.bold-text{
-  font-weight: 800 !important;
-}
-
-
-
-
-
-
-
